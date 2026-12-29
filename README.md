@@ -1,32 +1,17 @@
-# <img src="docs/images/SharpProjectStarterLogo.svg" height=24px title="Logo" alt="" /> Sharp Project Starter
+# <img src="docs/images/JitterbugMusicLogo.svg" height=24px title="Logo" alt="" /> Jitterbug Music Suite
 
-[![[Documentation]](https://img.shields.io/website?url=https%3A%2F%2Fwerecodent.github.io%2FSharpProjectStarter&logo=githubactions&label=documentation)](https://werecodent.github.io/SharpProjectStarter)
-[![[Build]](https://github.com/Werecodent/SharpProjectStarter/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/Werecodent/SharpProjectStarter/actions/workflows/integration.yml)
-[![[Coverage]](https://codecov.io/gh/Werecodent/SharpProjectStarter/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/SharpProjectStarter/branch/main)
+[![[Documentation]](https://img.shields.io/website?url=https%3A%2F%2Fwerecodent.github.io%2FJitterbugMusicSuite&logo=githubactions&label=documentation)](https://werecodent.github.io/JitterbugMusicSuite)
+[![[Build]](https://github.com/Werecodent/JitterbugMusicSuite/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/Werecodent/JitterbugMusicSuite/actions/workflows/integration.yml)
+[![[Coverage]](https://codecov.io/gh/Werecodent/JitterbugMusicSuite/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/JitterbugMusicSuite/branch/main)
 [![[Sponsors]](https://img.shields.io/github/sponsors/Werecodent?logo=githubsponsors)](https://github.com/sponsors/Werecodent)
 
-(This project is under construction at the moment; be cautious of incomplete instructions.)
+(This project is under active construction at the moment.)
 
-Everything you need to get a quick start for a C# project on GitHub! Useful as a template, a few find+replace actions and you're immediately ready to go, or just a useful reference. Contains:
-
-1) All the special GitHub project files to make your project polished.
-2) A variety of sample projects to fit whatever you want to do.
-3) Build workflows with test coverage collection.
-4) Clean project structure with all output directed to './artifacts'.
-5) Even the start of a [documentation site](https://Werecodent.github.io/SharpProjectStarter/) using GitHub pages.
-
-## Instructions
-
-Customize the project for your own use by following these steps:
-
-1) Replace all instance of "Werecodent" with your organization's name (or empty).
-2) Replace all instances of "SharpProjectStarter" & "Sharp Project Starter" with your project's name.
-3) Install "CodeCov" as a GitHub app to the project/organization and set it up, or remove all references.
-4) Tweak existing code as needed and begin coding.
+Self-hosted server to host personally owned music libraries and players to play that music.
 
 ## Documentation
 
-Visit the [documentation site](https://werecodent.github.io/SharpProjectStarter/) for more information and how to get started.
+Visit the [documentation site](https://werecodent.github.io/JitterbugMusicSuite/) for more information and how to get started.
 
 A local site can be built from the source code using the terminal command "./build/run.sh serveDocs".
 
@@ -41,18 +26,31 @@ If you're looking to contribute, thanks for your interest. Feel free to submit r
 
 ## License
 
-This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+Copyright (C) 2027 Werecodent LLC
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 View the [license](LICENSE) file for more details.
 
 ## Acknowledgments
 
-* [CreateAndFake](https://github.com/Werecodent/CreateAndFake): For testing behavior.
-* [xUnit](https://github.com/xunit/xunit) + [bUnit](https://bunit.dev): For running tests.
-* [Coverlet](https://github.com/tonerdo/coverlet) + [ReportGenerator](https://danielpalme.github.io/ReportGenerator) + [CodeCov](https://codecov.io): For test coverage.
-* [Bullseye](https://github.com/adamralph/bullseye) + [SimpleExec](https://github.com/adamralph/simple-exec) + [MinVer](https://github.com/adamralph/minver): For project building.
-* [AsyncFixer](https://github.com/semihokur/AsyncFixer) + [MissingAwaitWarning](https://github.com/ykoksen/unused-task-warning) + [Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer) + [Sonar](https://github.com/SonarSource/sonar-dotnet): For code analyzers.
-* [DocFX](https://github.com/dotnet/docfx): For building the documentation site.
-* [CSharpier](https://github.com/belav/csharpier): For formatting code.
-* [GitHub](https://github.com): For hosting code.
-* [Microsoft](https://visualstudio.microsoft.com/vs/features/net-development): For C# and editors.
+- [CreateAndFake](https://github.com/Werecodent/CreateAndFake): For testing behavior.
+- [xUnit](https://github.com/xunit/xunit) + [bUnit](https://bunit.dev): For running tests.
+- [Coverlet](https://github.com/tonerdo/coverlet) + [ReportGenerator](https://danielpalme.github.io/ReportGenerator) + [CodeCov](https://codecov.io): For test coverage.
+- [Bullseye](https://github.com/adamralph/bullseye) + [SimpleExec](https://github.com/adamralph/simple-exec) + [MinVer](https://github.com/adamralph/minver): For project building.
+- [AsyncFixer](https://github.com/semihokur/AsyncFixer) + [MissingAwaitWarning](https://github.com/ykoksen/unused-task-warning) + [Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer) + [Sonar](https://github.com/SonarSource/sonar-dotnet): For code analyzers.
+- [DocFX](https://github.com/dotnet/docfx): For building the documentation site.
+- [CSharpier](https://github.com/belav/csharpier): For formatting code.
+- [GitHub](https://github.com): For hosting code.
+- [Microsoft](https://visualstudio.microsoft.com/vs/features/net-development): For C# and editors.

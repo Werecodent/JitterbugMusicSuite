@@ -4,6 +4,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Library\Werecodent.SharpProjectStarter.Library.csproj" />
+    <ProjectReference Include="..\..\src\Library\Werecodent.JitterbugMusicSuite.Library.csproj" />
   </ItemGroup>
 </Project>

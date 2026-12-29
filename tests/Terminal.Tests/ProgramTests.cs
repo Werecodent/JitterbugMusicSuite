@@ -1,7 +1,7 @@
 ﻿using Werecodent.CreateAndFake.TesterTool;
 using Xunit;
 
-namespace Werecodent.SharpProjectStarter.Terminal.Tests;
+namespace Werecodent.JitterbugMusicSuite.Terminal.Tests;
 
 public sealed class ProgramTests() : AutoTester(typeof(Program))
 {

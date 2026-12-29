@@ -1,4 +1,4 @@
-﻿namespace Werecodent.SharpProjectStarter.Library;
+﻿namespace Werecodent.JitterbugMusicSuite.Library;
 
 /// <summary>Verifies string contents.</summary>
 public static class TextChecker

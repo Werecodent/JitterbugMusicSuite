@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Library/Werecodent.JitterbugMusicSuite.Library.csproj" />
+    <Project Path="src/Terminal/Werecodent.JitterbugMusicSuite.Terminal.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Library.Tests/Werecodent.JitterbugMusicSuite.Library.Tests.csproj" />
+    <Project Path="tests/Terminal.Tests/Werecodent.JitterbugMusicSuite.Terminal.Tests.csproj" />
+  </Folder>
+</Solution>
