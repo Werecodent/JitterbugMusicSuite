@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using Xunit;
 
-namespace Werecodent.SharpProjectStarter.Library.Tests;
+namespace Werecodent.JitterbugMusicSuite.Library.Tests;
 
 public sealed class TextCheckerTests() : AutoTester(typeof(TextChecker))
 {

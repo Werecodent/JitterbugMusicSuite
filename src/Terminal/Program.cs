@@ -1,6 +1,6 @@
-﻿using Werecodent.SharpProjectStarter.Library;
+﻿using Werecodent.JitterbugMusicSuite.Library;
 
-namespace Werecodent.SharpProjectStarter.Terminal;
+namespace Werecodent.JitterbugMusicSuite.Terminal;
 
 /// <summary>Handles running chess on the console.</summary>
 internal static class Program

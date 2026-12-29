@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Werecodent.SharpProjectStarter.Library.Tests;
+namespace Werecodent.JitterbugMusicSuite.Library.Tests;
 
 public sealed class LibraryTests : AssemblyTester
 {

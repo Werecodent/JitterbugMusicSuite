@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Werecodent.SharpProjectStarter.Terminal.Tests;
+namespace Werecodent.JitterbugMusicSuite.Terminal.Tests;
 
 public sealed class TerminalTests : AssemblyTester
 {
