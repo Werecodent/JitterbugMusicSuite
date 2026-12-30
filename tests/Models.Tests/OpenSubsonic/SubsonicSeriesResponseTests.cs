@@ -1,0 +1,71 @@
+using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic;
+using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.System;
+using Werecodent.JitterbugMusicSuite.Models.Tests.Conversion;
+using Xunit;
+
+namespace Werecodent.JitterbugMusicSuite.Models.Tests.OpenSubsonic;
+
+public class SubsonicSeriesResponseTests
+{
+    [Theory, RandomData]
+    internal void RoundTripsViaJson(SubsonicSeriesResponse<ExtensionDto> original)
+    {
+        ConvertTester.JsonTrip(original);
+    }
+
+    [Fact]
+    internal virtual void RoundTripsDefaultsViaJson()
+    {
+        SubsonicSeriesResponse<ExtensionDto> original = new()
+        {
+            Status = null,
+            Version = null,
+            Type = null,
+            ServerVersion = null,
+            OpenSubsonic = null,
+        };
+        ConvertTester.JsonTrip(original);
+    }
+
+    [Theory, RandomData]
+    internal void RoundTripsViaXml(SubsonicSeriesResponse<ExtensionDto> original)
+    {
+        ConvertTester.XmlTrip(original);
+    }
+
+    [Fact]
+    internal virtual void RoundTripsDefaultsViaXml()
+    {
+        SubsonicSeriesResponse<ExtensionDto> original = new()
+        {
+            Status = null,
+            Version = null,
+            Type = null,
+            ServerVersion = null,
+            OpenSubsonic = null,
+        };
+        ConvertTester.XmlTrip(original);
+    }
+
+    [Fact]
+    internal virtual void NullDictViaJsonResets()
+    {
+        SubsonicSeriesResponse<ExtensionDto> original = new()
+        {
+            Status = null,
+            Version = null,
+            Type = null,
+            ServerVersion = null,
+            OpenSubsonic = null,
+        };
+        SubsonicSeriesResponse<ExtensionDto> dupe = new() { JsonDataProvider = null };
+
+        original.Assert().Is(dupe);
+    }
+
+    [Theory, RandomData]
+    internal virtual void GetSchema_IsNull(SubsonicSeriesResponse<ExtensionDto> original)
+    {
+        original.GetSchema().Assert().Is(null);
+    }
+}

@@ -1,0 +1,122 @@
+using System.Text.Json;
+using System.Xml;
+using System.Xml.Schema;
+using System.Xml.Serialization;
+using Werecodent.JitterbugMusicSuite.Models.Conversion;
+using Werecodent.JitterbugMusicSuite.Models.Conversion.Nested;
+using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.System;
+using Xunit;
+
+namespace Werecodent.JitterbugMusicSuite.Models.Tests.Conversion.Nested;
+
+public sealed class NestedSeriesConvertHintTests : IXmlSerializable
+{
+    public IEnumerable<LicenseDto>? SeriesA { get; set; }
+
+    public IEnumerable<LicenseDto>? SeriesB { get; set; }
+
+    private static NestedSeriesConvertHint<NestedSeriesConvertHintTests, LicenseDto> ElementAHint =>
+        new(null, "seriesA", m => m.SeriesA, (m, v) => m.SeriesA = v);
+
+    private static NestedSeriesConvertHint<NestedSeriesConvertHintTests, LicenseDto> ElementBHint =>
+        new("group", "seriesB", m => m.SeriesB, (m, v) => m.SeriesB = v);
+
+    [Theory, RandomData]
+    internal void RoundTripsViaXml(NestedSeriesConvertHintTests original)
+    {
+        ConvertTester.XmlTrip(original);
+    }
+
+    [Fact]
+    internal void RoundTripsDefaultsViaXml()
+    {
+        ConvertTester.XmlTrip(new NestedSeriesConvertHintTests());
+    }
+
+    [Theory, RandomData]
+    internal void RoundTripsViaJson(NestedSeriesConvertHintTests original)
+    {
+        NestedSeriesConvertHintTests dupe = new();
+
+        dynamic? elementAValue = ElementAHint.GetValueForJson(original);
+        ElementAHint.SetValueForJson(dupe, JsonSerializer.SerializeToElement(elementAValue));
+        dynamic? elementBValue = ElementBHint.GetValueForJson(original);
+        ElementBHint.SetValueForJson(dupe, JsonSerializer.SerializeToElement(elementBValue));
+
+        original.Assert().Is(dupe);
+    }
+
+    [Theory, RandomData]
+    internal void RoundTripsUsingDefaultsViaJson(NestedSeriesConvertHintTests dupe)
+    {
+        NestedSeriesConvertHintTests original = new() { SeriesA = default };
+
+        dynamic? attributeValue = ElementAHint.GetValueForJson(original);
+        ElementAHint.SetValueForJson(
+            dupe,
+            JsonSerializer.SerializeToElement(attributeValue, typeof(LicenseDto))
+        );
+
+        original.SeriesA.Assert().Is(dupe.SeriesA);
+    }
+
+    [Theory, RandomData]
+    internal void ResetToDefault_Works(NestedSeriesConvertHintTests original)
+    {
+        ElementAHint.ResetToDefault(original);
+
+        original.SeriesA.Assert().Is(default);
+    }
+
+    [Fact]
+    internal void PreventsAttribute()
+    {
+        dynamic instance = new NestedSeriesConvertHint<NestedSeriesConvertHintTests, LicenseDto>(
+            "series",
+            "item",
+            _ => null,
+            (_, __) => { }
+        );
+        Tools.Asserter.Throws<InvalidOperationException>(() => instance.WriteAttribute(null, null));
+        Tools.Asserter.Throws<InvalidOperationException>(() => instance.ReadAttribute(null, null));
+    }
+
+    [Fact]
+    internal void GuardsNulls()
+    {
+        dynamic instance = new NestedSeriesConvertHint<NestedSeriesConvertHintTests, LicenseDto>(
+            "series",
+            "item",
+            _ => null,
+            (_, __) => { }
+        );
+        Tools.Asserter.Throws<ArgumentNullException>(() => instance.WriteElement(null, null));
+        Tools.Asserter.Throws<ArgumentNullException>(() => instance.ReadElement(null, null));
+    }
+
+    [Theory, RandomData]
+    internal void ReadElement_IgnoresRandomNodes(NestedSeriesConvertHintTests original)
+    {
+        const string xml = "<group><a><b/></a><![CDATA[stuff]]><c/></group>";
+
+        using StringReader text = new(xml);
+        using XmlReader reader = XmlReader.Create(text);
+
+        ElementBHint.ReadElement(reader, original);
+    }
+
+    public XmlSchema? GetSchema()
+    {
+        return null;
+    }
+
+    void IXmlSerializable.ReadXml(XmlReader reader)
+    {
+        XmlHintConverter.FromXml(reader, this, null, [ElementAHint, ElementBHint]);
+    }
+
+    void IXmlSerializable.WriteXml(XmlWriter writer)
+    {
+        XmlHintConverter.ToXml(writer, this, null, [ElementAHint, ElementBHint]);
+    }
+}

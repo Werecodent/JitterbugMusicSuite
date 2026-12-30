@@ -1,0 +1,20 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Werecodent.JitterbugMusicSuite.Models.Conversion;
+using Werecodent.JitterbugMusicSuite.Models.Conversion.Simple;
+
+namespace Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.Browsing;
+
+/// <summary>A genre returned in list of genres for an item.</summary>
+public sealed class ItemGenreDto()
+    : SubsonicContent<ItemGenreDto>("genres", "genre", _ConvertAttributeHints, null)
+{
+    /// <inheritdoc cref="XmlHintSerializable{T}.AttributeHints" path="/summary"/>
+    private static readonly IEnumerable<IConvertHint<ItemGenreDto>> _ConvertAttributeHints =
+    [
+        new StringConvertHint<ItemGenreDto>("name", m => m.Name, (m, v) => m.Name = v),
+    ];
+
+    /// <summary>Genre name</summary>
+    [Required]
+    public string? Name { get; set; } = "";
+}

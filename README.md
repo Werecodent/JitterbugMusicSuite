@@ -9,6 +9,9 @@
 
 Self-hosted server to host personally owned music libraries and players to play that music.
 
+dotnet run --project src/Server --launch-profile https
+/swagger
+
 ## Documentation
 
 Visit the [documentation site](https://werecodent.github.io/JitterbugMusicSuite/) for more information and how to get started.
