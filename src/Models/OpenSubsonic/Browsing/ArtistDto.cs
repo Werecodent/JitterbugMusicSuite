@@ -20,7 +20,11 @@ public sealed class ArtistDto()
             m => m.ArtistImageUrl,
             (m, v) => m.ArtistImageUrl = v
         ),
-        new DateTimeConvertHint<ArtistDto>("starred", m => m.Starred, (m, v) => m.Starred = v),
+        new DateTimeOffsetConvertHint<ArtistDto>(
+            "starred",
+            m => m.Starred,
+            (m, v) => m.Starred = v
+        ),
         new IntConvertHint<ArtistDto>("userRating", m => m.UserRating, (m, v) => m.UserRating = v),
         new DoubleConvertHint<ArtistDto>(
             "averageRating",
@@ -52,7 +56,7 @@ public sealed class ArtistDto()
     public Uri? ArtistImageUrl { get; set; }
 
     /// <summary>Artist starred date [ISO 8601]</summary>
-    public DateTime? Starred { get; set; }
+    public DateTimeOffset? Starred { get; set; }
 
     /// <summary>Artist rating [1-5]</summary>
     public int? UserRating { get; set; }

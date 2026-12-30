@@ -4,8 +4,6 @@ using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.Searching;
 
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
-#pragma warning disable IDE0060
-
 /// <summary>Endpoints for the OpenSubsonic System category.</summary>
 [ApiController, Route("rest")]
 public sealed class SearchingController : ControllerBase
@@ -60,5 +58,3 @@ public sealed class SearchingController : ControllerBase
         };
     }
 }
-
-#pragma warning restore IDE0060

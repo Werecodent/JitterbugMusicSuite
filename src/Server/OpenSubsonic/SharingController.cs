@@ -4,7 +4,7 @@ using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.Sharing;
 
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
-#pragma warning disable IDE0060
+#pragma warning disable S1075
 
 /// <summary>Endpoints for the OpenSubsonic System category.</summary>
 [ApiController, Route("rest")]
@@ -18,20 +18,20 @@ public sealed class SharingController : ControllerBase
     {
         return new SubsonicSeriesResponse<ShareDto>()
         {
-            Contents = new[]
-            {
+            Contents =
+            [
                 new ShareDto()
                 {
                     Id = "12",
-                    Url = new Uri("http://localhost:8989/share.php?id=12&secret=fXlKyEv3"),
+                    Url = new Uri("https://localhost:8989/share.php?id=12&secret=fXlKyEv3"),
                     Description = "Forget and Remember (Comfort Fit)",
                     Username = "user",
                     Created = DateTime.UtcNow,
                     VisitCount = 0,
                 },
-            },
+            ],
         };
     }
 }
 
-#pragma warning restore IDE0060
+#pragma warning restore

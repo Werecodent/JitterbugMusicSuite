@@ -4,8 +4,6 @@ using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.AlbumSongLists;
 
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
-#pragma warning disable IDE0060
-
 /// <summary>Endpoints for the OpenSubsonic System category.</summary>
 [ApiController, Route("rest")]
 public sealed class AlbumSongListsController : ControllerBase
@@ -18,8 +16,8 @@ public sealed class AlbumSongListsController : ControllerBase
     {
         return new SubsonicSeriesResponse<AlbumDto>()
         {
-            Contents = new[]
-            {
+            Contents =
+            [
                 new AlbumDto()
                 {
                     Id = "200000021",
@@ -56,9 +54,7 @@ public sealed class AlbumSongListsController : ControllerBase
                     Year = 2012,
                     Genre = "Punk",
                 },
-            },
+            ],
         };
     }
 }
-
-#pragma warning restore IDE0060

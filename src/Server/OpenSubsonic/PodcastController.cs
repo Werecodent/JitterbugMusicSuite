@@ -4,7 +4,7 @@ using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.Podcast;
 
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
-#pragma warning disable IDE0060
+#pragma warning disable S1075
 
 /// <summary>Endpoints for the OpenSubsonic System category.</summary>
 [ApiController, Route("rest")]
@@ -23,17 +23,17 @@ public sealed class PodcastController : ControllerBase
                 new PodcastDto()
                 {
                     Id = "1",
-                    Url = new Uri("http://downloads.bbc.co.uk/podcasts/fivelive/drkarl/rss.xml"),
+                    Url = new Uri("https://downloads.bbc.co.uk/podcasts/fivelive/drkarl/rss.xml"),
                     Title = "Dr Karl and the Naked Scientist",
                     Description =
                         "Dr Chris Smith aka The Naked Scientist with the latest news from the world of science and Dr Karl answers listeners' science questions.",
                     CoverArt = "pod-1",
                     OriginalImageUrl = new Uri(
-                        "http://downloads.bbc.co.uk/podcasts/fivelive/drkarl/drkarl.jpg"
+                        "https://downloads.bbc.co.uk/podcasts/fivelive/drkarl/drkarl.jpg"
                     ),
                     Status = "completed",
-                    Episodes = new[]
-                    {
+                    Episodes =
+                    [
                         new EpisodeDto()
                         {
                             Id = "34",
@@ -78,25 +78,25 @@ public sealed class PodcastController : ControllerBase
                             BitRate = 128,
                             Path = "Podcast/drkarl/20110903.mp3",
                         },
-                    },
+                    ],
                 },
                 new PodcastDto()
                 {
                     Id = "2",
-                    Url = new Uri("http://podkast.nrk.no/program/herreavdelingen.rss"),
+                    Url = new Uri("https://podkast.nrk.no/program/herreavdelingen.rss"),
                     Title = "NRK P1 - Herreavdelingen",
                     Description =
                         "Et program der herrene Yan Friis og Finn Bjelke møtes og musikk nytes.",
                     CoverArt = "pod-2",
                     OriginalImageUrl = new Uri(
-                        "http://gfx.nrk.no/oP_mZkqyrOkZiAOilZPvFA1nlzIxOYVV9yq7P_J-ngjw.jpg"
+                        "https://gfx.nrk.no/oP_mZkqyrOkZiAOilZPvFA1nlzIxOYVV9yq7P_J-ngjw.jpg"
                     ),
                     Status = "completed",
                 },
                 new PodcastDto()
                 {
                     Id = "3",
-                    Url = new Uri("http://foo.bar.com/xyz.rss"),
+                    Url = new Uri("https://foo.bar.com/xyz.rss"),
                     Status = "error",
                     ErrorMessage = "Not found.",
                 },
@@ -105,4 +105,4 @@ public sealed class PodcastController : ControllerBase
     }
 }
 
-#pragma warning restore IDE0060
+#pragma warning restore

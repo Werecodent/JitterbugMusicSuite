@@ -3,6 +3,7 @@
 # False positive when adding a <param/> tag while also using <inheritdoc/> tag.
 dotnet_diagnostic.CS1573.severity = None
 
-# Bad rules that advocate for less maintainable documentation.
+# Bad rules that advocate for less maintainable code/documentation.
+dotnet_diagnostic.CA1515.severity = None
 dotnet_diagnostic.MA0197.severity = None
 dotnet_diagnostic.MA0203.severity = None

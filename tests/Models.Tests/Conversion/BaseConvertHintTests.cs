@@ -26,16 +26,16 @@ public abstract class BaseConvertHintTests<T, TData> : IXmlSerializable
     protected IConvertHint<T> ElementHint =>
         CreateHint("element", m => m.Element, (m, v) => m.Element = v);
 
-    [Theory, RandomData]
-    internal void RoundTripsViaXml(T original)
+    [Fact]
+    internal void RoundTripsViaXml()
     {
-        ConvertTester.XmlTrip(original);
+        Tools.Tester.VerifyXmlSerialization<T>();
     }
 
     [Fact]
     internal virtual void RoundTripsDefaultsViaXml()
     {
-        ConvertTester.XmlTrip(new T());
+        Tools.Tester.VerifyXmlSerialization(new T());
     }
 
     [Theory, RandomData]

@@ -42,9 +42,9 @@
 
   <!-- Packages. -->
   <ItemGroup>
-    <PackageReference Include="Werecodent.CreateAndFake.xUnit.v3" Version="2.0.2" />
-    <PackageReference Include="xunit.v3" Version="3.2.2" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="All" />
+    <PackageReference Include="Werecodent.CreateAndFake.xUnit.v3" Version="2.0.3" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="All" />
 
     <Using Include="Werecodent.CreateAndFake" />
     <Using Include="Werecodent.CreateAndFake.Faking" />
@@ -56,10 +56,10 @@
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">
     <PackageReference Include="AsyncFixer" Version="2.1.0" PrivateAssets="All" />
     <PackageReference Include="Lindhart.Analyser.MissingAwaitWarning" Version="3.2.0" PrivateAssets="All" />
-    <PackageReference Include="Meziantou.Analyzer" Version="3.0.344" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.12.0" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" version="18.12.1" PrivateAssets="All" />
-    <PackageReference Include="Roslynator.Analyzers" Version="5.0.1" PrivateAssets="All" />
+    <PackageReference Include="Meziantou.Analyzer" Version="3.0.367" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.13.0" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" version="18.13.4" PrivateAssets="All" />
+    <PackageReference Include="Roslynator.Analyzers" Version="5.1.1" PrivateAssets="All" />
     <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="All" />
   </ItemGroup>
 

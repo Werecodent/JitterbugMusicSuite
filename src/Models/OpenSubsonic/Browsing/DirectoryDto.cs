@@ -15,7 +15,11 @@ public sealed class DirectoryDto()
         new StringConvertHint<DirectoryDto>("id", m => m.Id, (m, v) => m.Id = v),
         new StringConvertHint<DirectoryDto>("parent", m => m.Parent, (m, v) => m.Parent = v),
         new StringConvertHint<DirectoryDto>("name", m => m.Name, (m, v) => m.Name = v),
-        new DateTimeConvertHint<DirectoryDto>("starred", m => m.Starred, (m, v) => m.Starred = v),
+        new DateTimeOffsetConvertHint<DirectoryDto>(
+            "starred",
+            m => m.Starred,
+            (m, v) => m.Starred = v
+        ),
         new IntConvertHint<DirectoryDto>(
             "userRating",
             m => m.UserRating,
@@ -52,7 +56,7 @@ public sealed class DirectoryDto()
     public string? Name { get; set; }
 
     /// <summary>Starred date [ISO 8601]</summary>
-    public DateTime? Starred { get; set; }
+    public DateTimeOffset? Starred { get; set; }
 
     /// <summary>The user rating [1-5]</summary>
     public int? UserRating { get; set; }

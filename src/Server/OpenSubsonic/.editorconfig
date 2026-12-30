@@ -1,0 +1,8 @@
+[*.cs]
+
+# To match OpenSubsonic API specification.
+dotnet_diagnostic.RCS1163.severity = None
+dotnet_diagnostic.IDE0060.severity = None
+
+# Controller methods must not be static.
+dotnet_diagnostic.CA1822.severity = None

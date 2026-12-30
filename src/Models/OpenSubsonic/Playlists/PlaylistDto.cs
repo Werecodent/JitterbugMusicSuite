@@ -23,8 +23,16 @@ public sealed class PlaylistDto()
         new BoolConvertHint<PlaylistDto>("public", m => m.Public, (m, v) => m.Public = v),
         new IntConvertHint<PlaylistDto>("songCount", m => m.SongCount, (m, v) => m.SongCount = v),
         new IntConvertHint<PlaylistDto>("duration", m => m.Duration, (m, v) => m.Duration = v),
-        new DateTimeConvertHint<PlaylistDto>("created", m => m.Created, (m, v) => m.Created = v),
-        new DateTimeConvertHint<PlaylistDto>("changed", m => m.Changed, (m, v) => m.Changed = v),
+        new DateTimeOffsetConvertHint<PlaylistDto>(
+            "created",
+            m => m.Created,
+            (m, v) => m.Created = v
+        ),
+        new DateTimeOffsetConvertHint<PlaylistDto>(
+            "changed",
+            m => m.Changed,
+            (m, v) => m.Changed = v
+        ),
         new StringConvertHint<PlaylistDto>("coverArt", m => m.CoverArt, (m, v) => m.CoverArt = v),
     ];
 
@@ -61,10 +69,10 @@ public sealed class PlaylistDto()
     public int? Duration { get; set; }
 
     /// <summary>Creation date [ISO 8601]</summary>
-    public DateTime? Created { get; set; }
+    public DateTimeOffset? Created { get; set; }
 
     /// <summary>Last changed date [ISO 8601]</summary>
-    public DateTime? Changed { get; set; }
+    public DateTimeOffset? Changed { get; set; }
 
     /// <summary>A cover Art Id</summary>
     public string? CoverArt { get; set; }

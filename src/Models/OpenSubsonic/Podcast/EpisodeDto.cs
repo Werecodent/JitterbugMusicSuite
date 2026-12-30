@@ -19,7 +19,7 @@ public sealed class EpisodeDto()
             m => m.Description,
             (m, v) => m.Description = v
         ),
-        new DateTimeConvertHint<EpisodeDto>(
+        new DateTimeOffsetConvertHint<EpisodeDto>(
             "publishDate",
             m => m.PublishDate,
             (m, v) => m.PublishDate = v
@@ -58,7 +58,7 @@ public sealed class EpisodeDto()
     public string? Description { get; set; }
 
     /// <summary>...</summary>
-    public DateTime? PublishDate { get; set; }
+    public DateTimeOffset? PublishDate { get; set; }
 
     /// <summary>...</summary>
     public string? Status { get; set; }

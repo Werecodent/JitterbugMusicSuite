@@ -18,9 +18,9 @@ public sealed class ShareDto()
             (m, v) => m.Description = v
         ),
         new StringConvertHint<ShareDto>("username", m => m.Username, (m, v) => m.Username = v),
-        new DateTimeConvertHint<ShareDto>("created", m => m.Created, (m, v) => m.Created = v),
-        new DateTimeConvertHint<ShareDto>("expires", m => m.Expires, (m, v) => m.Expires = v),
-        new DateTimeConvertHint<ShareDto>(
+        new DateTimeOffsetConvertHint<ShareDto>("created", m => m.Created, (m, v) => m.Created = v),
+        new DateTimeOffsetConvertHint<ShareDto>("expires", m => m.Expires, (m, v) => m.Expires = v),
+        new DateTimeOffsetConvertHint<ShareDto>(
             "lastVisited",
             m => m.LastVisited,
             (m, v) => m.LastVisited = v
@@ -41,13 +41,13 @@ public sealed class ShareDto()
     public string? Username { get; set; }
 
     /// <summary>Creation date [ISO 8601]</summary>
-    public DateTime? Created { get; set; }
+    public DateTimeOffset? Created { get; set; }
 
     /// <summary>Share expiration [ISO 8601]</summary>
-    public DateTime? Expires { get; set; }
+    public DateTimeOffset? Expires { get; set; }
 
     /// <summary>Last visit [ISO 8601]</summary>
-    public DateTime? LastVisited { get; set; }
+    public DateTimeOffset? LastVisited { get; set; }
 
     /// <summary>Visit count.</summary>
     public int? VisitCount { get; set; }

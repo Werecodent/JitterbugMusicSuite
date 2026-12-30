@@ -10,7 +10,7 @@ using Microsoft.Net.Http.Headers;
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
 /// <summary>Controls Subsonic serialization based upon format in request header.</summary>
-internal sealed class SubsonicOutputFormatter : TextOutputFormatter
+public sealed class SubsonicOutputFormatter : TextOutputFormatter
 {
     /// <summary>Standard XML formatter to use for serialization.</summary>
     private static readonly XmlSerializerOutputFormatter _XmlFormatter = new(
@@ -53,6 +53,8 @@ internal sealed class SubsonicOutputFormatter : TextOutputFormatter
         Encoding selectedEncoding
     )
     {
+        ArgumentNullException.ThrowIfNull(context);
+
         if (context.Object != null)
         {
             string format = "";

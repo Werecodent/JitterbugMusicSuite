@@ -4,8 +4,6 @@ using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.Playlists;
 
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
-#pragma warning disable IDE0060
-
 /// <summary>Endpoints for the OpenSubsonic System category.</summary>
 [ApiController, Route("rest")]
 public sealed class PlaylistsController : ControllerBase
@@ -49,5 +47,3 @@ public sealed class PlaylistsController : ControllerBase
         };
     }
 }
-
-#pragma warning restore IDE0060

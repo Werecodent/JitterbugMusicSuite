@@ -13,12 +13,12 @@ public sealed class LicenseDto()
     [
         new BoolConvertHint<LicenseDto>("valid", m => m.Valid, (m, v) => m.Valid = v),
         new StringConvertHint<LicenseDto>("email", m => m.Email, (m, v) => m.Email = v),
-        new DateTimeConvertHint<LicenseDto>(
+        new DateTimeOffsetConvertHint<LicenseDto>(
             "licenseExpires",
             m => m.LicenseExpires,
             (m, v) => m.LicenseExpires = v
         ),
-        new DateTimeConvertHint<LicenseDto>(
+        new DateTimeOffsetConvertHint<LicenseDto>(
             "trialExpires",
             m => m.TrialExpires,
             (m, v) => m.TrialExpires = v
@@ -33,8 +33,8 @@ public sealed class LicenseDto()
     public string? Email { get; set; }
 
     /// <summary>Date for the license end. [ISO 8601]</summary>
-    public DateTime? LicenseExpires { get; set; }
+    public DateTimeOffset? LicenseExpires { get; set; }
 
     /// <summary>Date for the trial end. [ISO 8601]</summary>
-    public DateTime? TrialExpires { get; set; }
+    public DateTimeOffset? TrialExpires { get; set; }
 }

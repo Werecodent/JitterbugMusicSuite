@@ -4,8 +4,6 @@ using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.System;
 
 namespace Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
 
-#pragma warning disable IDE0060
-
 /// <summary>Endpoints for the OpenSubsonic System category.</summary>
 [ApiController, Route("rest")]
 public sealed class MediaAnnotationController : ControllerBase
@@ -19,5 +17,3 @@ public sealed class MediaAnnotationController : ControllerBase
         return new SubsonicDataResponse<NoContentDto>();
     }
 }
-
-#pragma warning restore IDE0060

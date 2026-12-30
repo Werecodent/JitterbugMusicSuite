@@ -36,7 +36,7 @@ using Werecodent.JitterbugMusicSuite.Server.OpenSubsonic;
     _ = app.UseHttpsRedirection();
     _ = app.UseAuthorization();
     _ = app.MapControllers();
-    app.Run();
+    await app.RunAsync().ConfigureAwait(true);
 }
 
 /// <summary>Contains startup behavior.</summary>

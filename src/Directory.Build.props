@@ -38,9 +38,6 @@
 
   <!-- Attributes. -->
   <ItemGroup>
-    <AssemblyAttribute Include="CLSCompliantAttribute">
-      <_Parameter1>true</_Parameter1>
-    </AssemblyAttribute>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
       <_Parameter1>Werecodent.CreateAndFake.FakerTypes</_Parameter1>
     </AssemblyAttribute>

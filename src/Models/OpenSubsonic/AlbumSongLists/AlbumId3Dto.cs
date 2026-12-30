@@ -27,11 +27,15 @@ public sealed class AlbumId3Dto()
         new IntConvertHint<AlbumId3Dto>("songCount", m => m.SongCount, (m, v) => m.SongCount = v),
         new IntConvertHint<AlbumId3Dto>("duration", m => m.Duration, (m, v) => m.Duration = v),
         new LongConvertHint<AlbumId3Dto>("playCount", m => m.PlayCount, (m, v) => m.PlayCount = v),
-        new DateTimeConvertHint<AlbumId3Dto>("created", m => m.Created, (m, v) => m.Created = v),
+        new DateTimeOffsetConvertHint<AlbumId3Dto>(
+            "created",
+            m => m.Created,
+            (m, v) => m.Created = v
+        ),
         new StringConvertHint<AlbumId3Dto>("starred", m => m.Starred, (m, v) => m.Starred = v),
         new IntConvertHint<AlbumId3Dto>("year", m => m.Year, (m, v) => m.Year = v),
         new StringConvertHint<AlbumId3Dto>("genre", m => m.Genre, (m, v) => m.Genre = v),
-        new DateTimeConvertHint<AlbumId3Dto>("played", m => m.Played, (m, v) => m.Played = v),
+        new DateTimeOffsetConvertHint<AlbumId3Dto>("played", m => m.Played, (m, v) => m.Played = v),
         new IntConvertHint<AlbumId3Dto>(
             "userRating",
             m => m.UserRating,
@@ -131,7 +135,7 @@ public sealed class AlbumId3Dto()
 
     /// <summary>Date the album was added. [ISO 8601]</summary>
     [Required]
-    public DateTime? Created { get; set; }
+    public DateTimeOffset? Created { get; set; }
 
     /// <summary>Date the album was starred. [ISO 8601]</summary>
     public string? Starred { get; set; }
@@ -143,7 +147,7 @@ public sealed class AlbumId3Dto()
     public string? Genre { get; set; }
 
     /// <summary>Date the album was last played. [ISO 8601]</summary>
-    public DateTime? Played { get; set; } = DateTime.MinValue;
+    public DateTimeOffset? Played { get; set; } = DateTime.MinValue;
 
     /// <summary>The user rating of the album. [1-5]</summary>
     public int? UserRating { get; set; } = 0;

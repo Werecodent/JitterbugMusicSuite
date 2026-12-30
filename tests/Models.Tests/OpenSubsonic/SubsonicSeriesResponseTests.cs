@@ -1,16 +1,15 @@
 using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic;
 using Werecodent.JitterbugMusicSuite.Models.OpenSubsonic.System;
-using Werecodent.JitterbugMusicSuite.Models.Tests.Conversion;
 using Xunit;
 
 namespace Werecodent.JitterbugMusicSuite.Models.Tests.OpenSubsonic;
 
 public class SubsonicSeriesResponseTests
 {
-    [Theory, RandomData]
-    internal void RoundTripsViaJson(SubsonicSeriesResponse<ExtensionDto> original)
+    [Fact]
+    internal void RoundTripsViaJson()
     {
-        ConvertTester.JsonTrip(original);
+        Tools.Tester.VerifyJsonSerialization<SubsonicSeriesResponse<ExtensionDto>>();
     }
 
     [Fact]
@@ -24,13 +23,13 @@ public class SubsonicSeriesResponseTests
             ServerVersion = null,
             OpenSubsonic = null,
         };
-        ConvertTester.JsonTrip(original);
+        Tools.Tester.VerifyJsonSerialization(original);
     }
 
-    [Theory, RandomData]
-    internal void RoundTripsViaXml(SubsonicSeriesResponse<ExtensionDto> original)
+    [Fact]
+    internal void RoundTripsViaXml()
     {
-        ConvertTester.XmlTrip(original);
+        Tools.Tester.VerifyXmlSerialization<SubsonicSeriesResponse<ExtensionDto>>();
     }
 
     [Fact]
@@ -44,7 +43,7 @@ public class SubsonicSeriesResponseTests
             ServerVersion = null,
             OpenSubsonic = null,
         };
-        ConvertTester.XmlTrip(original);
+        Tools.Tester.VerifyXmlSerialization(original);
     }
 
     [Fact]

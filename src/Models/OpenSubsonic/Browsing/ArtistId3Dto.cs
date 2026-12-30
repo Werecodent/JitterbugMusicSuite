@@ -30,7 +30,11 @@ public sealed class ArtistId3Dto()
             m => m.AlbumCount,
             (m, v) => m.AlbumCount = v
         ),
-        new DateTimeConvertHint<ArtistId3Dto>("starred", m => m.Starred, (m, v) => m.Starred = v),
+        new DateTimeOffsetConvertHint<ArtistId3Dto>(
+            "starred",
+            m => m.Starred,
+            (m, v) => m.Starred = v
+        ),
         new StringConvertHint<ArtistId3Dto>(
             "musicBrainzId",
             m => m.MusicBrainzId,
@@ -68,7 +72,7 @@ public sealed class ArtistId3Dto()
     public int? AlbumCount { get; set; }
 
     /// <summary>Date the artist was starred. [ISO 8601]</summary>
-    public DateTime? Starred { get; set; }
+    public DateTimeOffset? Starred { get; set; }
 
     /// <summary>The artist MusicBrainzID.</summary>
     public string? MusicBrainzId { get; set; } = "";

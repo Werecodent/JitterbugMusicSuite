@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Werecodent.JitterbugMusicSuite.Models.Conversion;
-using Werecodent.JitterbugMusicSuite.Models.Tests.Conversion;
 using Xunit;
 
 namespace Werecodent.JitterbugMusicSuite.Models.Tests.OpenSubsonic;
@@ -14,22 +13,22 @@ public abstract class BaseSubsonicDtoTests<T>
         JsonSerializer.Serialize(original).Assert().IsNot(null);
     }
 
-    [Theory, RandomData]
-    internal void RoundTripsViaJson(T original)
+    [Fact]
+    internal void RoundTripsViaJson()
     {
-        ConvertTester.JsonTrip(original);
+        Tools.Tester.VerifyJsonSerialization<T>();
     }
 
-    [Theory, RandomData]
-    internal void RoundTripsViaXml(T original)
+    [Fact]
+    internal void RoundTripsViaXml()
     {
-        ConvertTester.XmlTrip(original);
+        Tools.Tester.VerifyXmlSerialization<T>();
     }
 
     [Fact]
     internal virtual void RoundTripsDefaultsViaXml()
     {
-        ConvertTester.XmlTrip(new T());
+        Tools.Tester.VerifyXmlSerialization(new T());
     }
 
     [Theory, RandomData]

@@ -52,8 +52,8 @@ public sealed class ChildDto()
         ),
         new LongConvertHint<ChildDto>("playCount", m => m.PlayCount, (m, v) => m.PlayCount = v),
         new IntConvertHint<ChildDto>("discNumber", m => m.DiscNumber, (m, v) => m.DiscNumber = v),
-        new DateTimeConvertHint<ChildDto>("created", m => m.Created, (m, v) => m.Created = v),
-        new DateTimeConvertHint<ChildDto>("starred", m => m.Starred, (m, v) => m.Starred = v),
+        new DateTimeOffsetConvertHint<ChildDto>("created", m => m.Created, (m, v) => m.Created = v),
+        new DateTimeOffsetConvertHint<ChildDto>("starred", m => m.Starred, (m, v) => m.Starred = v),
         new StringConvertHint<ChildDto>("albumId", m => m.AlbumId, (m, v) => m.AlbumId = v),
         new StringConvertHint<ChildDto>("artistId", m => m.ArtistId, (m, v) => m.ArtistId = v),
         new StringConvertHint<ChildDto>("type", m => m.Type, (m, v) => m.Type = v),
@@ -73,7 +73,7 @@ public sealed class ChildDto()
             m => m.OriginalHeight,
             (m, v) => m.OriginalHeight = v
         ),
-        new DateTimeConvertHint<ChildDto>("played", m => m.Played, (m, v) => m.Played = v),
+        new DateTimeOffsetConvertHint<ChildDto>("played", m => m.Played, (m, v) => m.Played = v),
         new IntConvertHint<ChildDto>("bpm", m => m.Bpm, (m, v) => m.Bpm = v),
         new StringConvertHint<ChildDto>("comment", m => m.Comment, (m, v) => m.Comment = v),
         new StringConvertHint<ChildDto>("sortName", m => m.SortName, (m, v) => m.SortName = v),
@@ -207,10 +207,10 @@ public sealed class ChildDto()
     public int? DiscNumber { get; set; }
 
     /// <summary>Date the media was created. [ISO 8601]</summary>
-    public DateTime? Created { get; set; }
+    public DateTimeOffset? Created { get; set; }
 
     /// <summary>Date the media was starred. [ISO 8601]</summary>
-    public DateTime? Starred { get; set; }
+    public DateTimeOffset? Starred { get; set; }
 
     /// <summary>The corresponding album id</summary>
     public string? AlbumId { get; set; }
@@ -234,7 +234,7 @@ public sealed class ChildDto()
     public int? OriginalHeight { get; set; }
 
     /// <summary>Date the album was last played. [ISO 8601]</summary>
-    public DateTime? Played { get; set; } = DateTime.MinValue;
+    public DateTimeOffset? Played { get; set; } = DateTime.MinValue;
 
     /// <summary>The BPM of the song.</summary>
     public int? Bpm { get; set; } = 0;

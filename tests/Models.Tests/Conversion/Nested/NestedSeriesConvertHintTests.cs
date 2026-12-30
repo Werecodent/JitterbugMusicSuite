@@ -21,16 +21,16 @@ public sealed class NestedSeriesConvertHintTests : IXmlSerializable
     private static NestedSeriesConvertHint<NestedSeriesConvertHintTests, LicenseDto> ElementBHint =>
         new("group", "seriesB", m => m.SeriesB, (m, v) => m.SeriesB = v);
 
-    [Theory, RandomData]
-    internal void RoundTripsViaXml(NestedSeriesConvertHintTests original)
+    [Fact]
+    internal void RoundTripsViaXml()
     {
-        ConvertTester.XmlTrip(original);
+        Tools.Tester.VerifyXmlSerialization<NestedSeriesConvertHintTests>();
     }
 
     [Fact]
     internal void RoundTripsDefaultsViaXml()
     {
-        ConvertTester.XmlTrip(new NestedSeriesConvertHintTests());
+        Tools.Tester.VerifyXmlSerialization(new NestedSeriesConvertHintTests());
     }
 
     [Theory, RandomData]

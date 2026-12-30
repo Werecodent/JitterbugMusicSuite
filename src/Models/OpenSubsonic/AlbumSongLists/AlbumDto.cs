@@ -18,7 +18,7 @@ public sealed class AlbumDto()
         new BoolConvertHint<AlbumDto>("isDir", m => m.IsDir, (m, v) => m.IsDir = v),
         new StringConvertHint<AlbumDto>("coverArt", m => m.CoverArt, (m, v) => m.CoverArt = v),
         new IntConvertHint<AlbumDto>("songCount", m => m.SongCount, (m, v) => m.SongCount = v),
-        new DateTimeConvertHint<AlbumDto>("created", m => m.Created, (m, v) => m.Created = v),
+        new DateTimeOffsetConvertHint<AlbumDto>("created", m => m.Created, (m, v) => m.Created = v),
         new IntConvertHint<AlbumDto>("duration", m => m.Duration, (m, v) => m.Duration = v),
         new IntConvertHint<AlbumDto>("playCount", m => m.PlayCount, (m, v) => m.PlayCount = v),
         new StringConvertHint<AlbumDto>("artistId", m => m.ArtistId, (m, v) => m.ArtistId = v),
@@ -52,7 +52,7 @@ public sealed class AlbumDto()
     public int? SongCount { get; set; }
 
     /// <summary>...</summary>
-    public DateTime? Created { get; set; }
+    public DateTimeOffset? Created { get; set; }
 
     /// <summary>...</summary>
     public int? Duration { get; set; }

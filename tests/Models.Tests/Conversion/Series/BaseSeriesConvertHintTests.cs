@@ -54,7 +54,7 @@ public abstract class BaseSeriesConvertHint<T, TData> : BaseConvertHintTests<T, 
     internal override void RoundTripsDefaultsViaXml()
     {
         T original = new() { SeriesAttribute = default, SeriesElement = default };
-        ConvertTester.XmlTrip(original);
+        Tools.Tester.VerifyXmlSerialization(original);
     }
 
     [Fact]
